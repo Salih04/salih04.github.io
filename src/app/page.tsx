@@ -67,6 +67,7 @@ export default function Home() {
 
       <main>
         <section className="hero" aria-labelledby="hero-name">
+          <div className="hero__text">
           <p className="hero__eyebrow">Basel, Switzerland</p>
           <h1 id="hero-name" className="hero__name">
             <Letters text={site.name} />
@@ -98,6 +99,12 @@ export default function Home() {
               Resume
             </Link>
           </div>
+          </div>
+          <figure className="hero__photo">
+            <span className="hero__ring" aria-hidden="true" />
+            {/* Static export: images are served as is, so a plain img is enough. */}
+            <img src="/photo.jpg" alt={`Portrait of ${site.name}`} width={700} height={700} />
+          </figure>
           <a href="#experience" className="hero__scroll" aria-label="Scroll to experience">
             <span />
           </a>
