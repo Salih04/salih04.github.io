@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Inter"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Serif"; src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; }
+  body { font-family: "Inter", sans-serif; color: #17181c; background: #f7f5f0; position: relative; overflow: hidden; }
+  .o { position: absolute; border-radius: 50%; }
+  .a { width: 760px; height: 760px; right: -260px; top: -320px; background: radial-gradient(circle, #d9f0e4 0%, transparent 68%); }
+  .b { width: 600px; height: 600px; left: 300px; bottom: -380px; background: radial-gradient(circle, #c9d6ff 0%, transparent 68%); }
+  .wrap { position: relative; height: 100%; padding: 72px 80px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; }
+  .eyebrow { font-size: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2b59c3; }
+  h1 { font-family: "Serif"; font-weight: 650; font-size: 96px; line-height: 1; letter-spacing: -.02em; margin-top: 22px; white-space: nowrap; }
+  .sub { font-size: 27px; line-height: 1.3; margin-top: 20px; color: #3a3c44; max-width: 570px; }
+  ul { list-style: none; margin-top: 34px; display: grid; gap: 14px; }
+  li { font-size: 22px; display: flex; gap: 14px; align-items: baseline; color: #24262c; }
+  li b { font-weight: 650; }
+  li span.dot { width: 10px; height: 10px; border-radius: 50%; background: #2b59c3; flex: none; transform: translateY(-3px); }
+  .foot { position: absolute; left: 80px; bottom: 52px; font-size: 20px; color: #6a6d76; }
+  .foot b { color: #17181c; font-weight: 600; }
+
+  .viz { align-self: center; background: rgba(255,255,255,.82); border: 1px solid #e4e1d9; border-radius: 22px; padding: 28px 32px 26px; box-shadow: 0 20px 50px rgba(23,24,28,.08); }
+  .viz h2 { font-size: 17px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6a6d76; }
+  .axis { position: relative; margin: 34px 6px 0; height: 120px; }
+  .line { position: absolute; left: 0; right: 0; top: 52px; height: 3px; background: #d9d5cb; border-radius: 2px; }
+  .known { position: absolute; left: 56%; right: 0; top: 52px; height: 3px; background: #2b59c3; }
+  .pt { position: absolute; top: 44px; width: 19px; height: 19px; border-radius: 50%; background: #fff; border: 3px solid #9a9da6; transform: translateX(-50%); }
+  .pt.pub { border-color: #2b59c3; background: #2b59c3; }
+  .pt.ask { border-color: #b4471f; border-style: dashed; }
+  .lbl { position: absolute; transform: translateX(-50%); font-size: 15px; color: #3a3c44; text-align: center; white-space: nowrap; line-height: 1.3; }
+  .lbl b { display: block; font-size: 16px; color: #17181c; }
+  .up { top: 0; }
+  .down { top: 76px; }
+  .ans { margin-top: 8px; padding: 14px 16px; border-radius: 14px; background: #f4f2ec; font-size: 17px; line-height: 1.45; color: #3a3c44; }
+  .ans b { color: #17181c; }
+  .ans .no { color: #b4471f; font-weight: 650; }
+  .ans .yes { color: #2b59c3; font-weight: 650; }
+  .tag { margin-top: 14px; font-size: 14px; color: #8a8d96; }
+</style>
+</head>
+<body>
+  <div class="o a"></div><div class="o b"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">MSc research · University of Basel</div>
+      <h1>PIT-Kernel</h1>
+      <p class="sub">A point-in-time database for Borsa Istanbul: what was known on any past date.</p>
+      <ul>
+        <li><span class="dot"></span><span><b>469,832 prices</b> cross-checked, all but 8 matched</span></li>
+        <li><span class="dot"></span><span><b>2 missing sessions</b> found in exchange files</span></li>
+        <li><span class="dot"></span><span><b>39-table bitemporal</b> store, 1,550 tests</span></li>
+      </ul>
+    </div>
+    <div class="viz">
+      <h2>One value, two dates</h2>
+      <div class="axis">
+        <div class="line"></div><div class="known"></div>
+        <div class="pt" style="left:12%"></div>
+        <div class="pt ask" style="left:36%"></div>
+        <div class="pt pub" style="left:56%"></div>
+        <div class="pt ask" style="left:86%"></div>
+        <div class="lbl up" style="left:12%"><b>Period ends</b>31 Dec</div>
+        <div class="lbl up" style="left:56%"><b>Report published</b>March</div>
+        <div class="lbl down" style="left:36%">asked in<br>February</div>
+        <div class="lbl down" style="left:86%">asked in<br>April</div>
+      </div>
+      <p class="ans">Asked in February: <span class="no">not yet known</span>. Asked in April: <span class="yes">the published value</span>. Earlier answers are never overwritten.</p>
+      <p class="tag">Illustration of a point-in-time query</p>
+    </div>
+  </div>
+  <div class="foot"><b>Seminar paper graded 6.0/6.0</b> · Python · PostgreSQL · code private until the paper is submitted</div>
+</body>
+</html>
