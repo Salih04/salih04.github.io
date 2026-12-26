@@ -1,8 +1,8 @@
 {
-  "name": "s-lab-portfolio",
+  "name": "salih-camci-site",
   "version": "0.1.0",
   "private": true,
-  "description": "S//LAB — Salih’s Interactive Research Portfolio, with a lab mode and a case study mode.",
+  "description": "Personal site of Salih Camcı: a one-page portfolio and a printable resume.",
   "scripts": {
     "dev": "next dev",
     "build": "npm run check:boundary && next build && node scripts/public-boundary.mjs out",
@@ -18,9 +18,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource-variable/source-serif-4": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
     "next": "^16.3.8",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"

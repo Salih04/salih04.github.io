@@ -22,8 +22,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 
-/** Hosts that may appear in public URLs. w3.org and sitemaps.org appear as XML namespaces. */
-export const ALLOWED_HOSTS = ["github.com", "www.w3.org", "w3.org", "www.sitemaps.org"];
+/** Hosts that may appear in public URLs. LinkedIn is the public profile; w3.org and sitemaps.org appear as XML namespaces. */
+export const ALLOWED_HOSTS = ["github.com", "www.linkedin.com", "linkedin.com", "www.w3.org", "w3.org", "www.sitemaps.org"];
 
 /** @typedef {{ id: string, description: string, pattern: RegExp, allow?: (match: string) => boolean }} Rule */
 

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Inter"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Serif"; src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; }
+  body {
+    font-family: "Inter", sans-serif; color: #17181c; background: #f7f5f0;
+    position: relative; overflow: hidden;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; }
+  .b1 { width: 520px; height: 520px; background: #c9d6ff; right: -120px; top: -160px; }
+  .b2 { width: 420px; height: 420px; background: #ffe0c7; right: 260px; bottom: -240px; }
+  .wrap { position: relative; height: 100%; padding: 72px 80px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; }
+  .eyebrow { font-size: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2b59c3; }
+  h1 { font-family: "Serif"; font-weight: 650; font-size: 132px; line-height: 1; letter-spacing: -.02em; margin-top: 22px; }
+  .sub { font-size: 30px; line-height: 1.3; margin-top: 20px; color: #3a3c44; max-width: 560px; }
+  ul { list-style: none; margin-top: 40px; display: grid; gap: 14px; }
+  li { font-size: 23px; display: flex; gap: 14px; align-items: baseline; color: #24262c; }
+  li b { font-weight: 650; }
+  li span.dot { width: 10px; height: 10px; border-radius: 50%; background: #2b59c3; flex: none; transform: translateY(-3px); }
+  .foot { position: absolute; left: 80px; bottom: 52px; font-size: 20px; color: #6a6d76; }
+  .foot b { color: #17181c; font-weight: 600; }
+
+  /* event stream graphic */
+  .viz { align-self: center; background: rgba(255,255,255,.78); border: 1px solid #e4e1d9; border-radius: 22px; padding: 30px 32px 26px; box-shadow: 0 20px 50px rgba(23,24,28,.08); }
+  .viz h2 { font-size: 17px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6a6d76; }
+  .row { display: flex; align-items: center; gap: 12px; margin-top: 22px; }
+  .lab { width: 92px; font-size: 18px; font-weight: 600; color: #3a3c44; }
+  .ev { width: 40px; height: 40px; border-radius: 10px; background: #2b59c3; color: #fff; font-size: 15px; font-weight: 650; display: grid; place-items: center; }
+  .ev.miss { background: #fff; color: #b4471f; border: 2px dashed #e08a5c; }
+  .ev.rep { background: #e8eefc; color: #2b59c3; border: 2px solid #2b59c3; }
+  .gap { font-size: 16px; color: #b4471f; font-weight: 600; margin-left: 104px; margin-top: 10px; }
+  .legend { margin-top: 24px; padding-top: 18px; border-top: 1px solid #ece9e1; display: grid; gap: 10px; font-size: 17px; color: #3a3c44; }
+  .legend div { display: flex; gap: 10px; align-items: center; }
+  .sw { width: 16px; height: 16px; border-radius: 4px; background: #2b59c3; }
+  .sw.m { background: #fff; border: 2px dashed #e08a5c; }
+  .sw.r { background: #e8eefc; border: 2px solid #2b59c3; }
+</style>
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Reliability core · Team of two</div>
+      <h1>SAMS</h1>
+      <p class="sub">A platform where AI agents write and review code, and a person approves it.</p>
+      <ul>
+        <li><span class="dot"></span><span><b>Resumable events</b> replayed from Redis Streams</span></li>
+        <li><span class="dot"></span><span><b>Race-safe approvals</b>: the first decision wins</span></li>
+        <li><span class="dot"></span><span><b>Durable workflows</b> with Temporal</span></li>
+      </ul>
+    </div>
+    <div class="viz">
+      <h2>Client reconnects</h2>
+      <div class="row"><div class="lab">Server</div><div class="ev">41</div><div class="ev">42</div><div class="ev">43</div><div class="ev">44</div><div class="ev">45</div><div class="ev">46</div></div>
+      <div class="row"><div class="lab">Client</div><div class="ev">41</div><div class="ev miss">42</div><div class="ev miss">43</div><div class="ev miss">44</div><div class="ev">45</div><div class="ev">46</div></div>
+      <div class="gap">connection lost</div>
+      <div class="row"><div class="lab">Resumed</div><div class="ev">41</div><div class="ev rep">42</div><div class="ev rep">43</div><div class="ev rep">44</div><div class="ev">45</div><div class="ev">46</div></div>
+      <div class="legend">
+        <div><span class="sw"></span>delivered live</div>
+        <div><span class="sw m"></span>missed while offline</div>
+        <div><span class="sw r"></span>replayed after reconnect</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><b>github.com/Salih04/sams-reliability-core</b> · Python · FastAPI · PostgreSQL · Redis · Temporal</div>
+</body>
+</html>

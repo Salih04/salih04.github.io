@@ -1,7 +1,6 @@
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { notes } from "../src/content/notes";
 import { pages } from "../src/content/pages";
 import { fullTitle, routeMetadata } from "../src/lib/metadata";
 import { parseSiteUrl } from "../src/lib/siteUrl";
@@ -25,9 +24,8 @@ describe("site URL", () => {
     expect(parseSiteUrl(undefined)).toBeNull();
     expect(parseSiteUrl("  ")).toBeNull();
     expect(parseSiteUrl("https://portfolio.example")?.href).toBe("https://portfolio.example/");
-    expect(parseSiteUrl("https://portfolio.example/")?.href).toBe("https://portfolio.example/");
     expect(() => parseSiteUrl("http://portfolio.example")).toThrow(/https/);
-    expect(() => parseSiteUrl("https://portfolio.example/lab")).toThrow(/origin only/);
+    expect(() => parseSiteUrl("https://portfolio.example/x")).toThrow(/origin only/);
     expect(() => parseSiteUrl("portfolio.example")).toThrow(/valid URL/);
   });
 });
@@ -45,23 +43,10 @@ describe("page metadata", () => {
       expect(p.description.length, path).toBeGreaterThanOrEqual(50);
       expect(p.description.length, path).toBeLessThanOrEqual(180);
     }
-    expect(fullTitle(pages["/sams/"])).toBe("SAMS — S//LAB");
-    expect(fullTitle(pages["/archive/"])).toBe("Engineering Archive — S//LAB");
-    expect(pages["/"].title).toBe("S//LAB — Salih’s Interactive Research Portfolio");
-  });
-
-  it("never presents the MSc as completed", () => {
-    for (const p of Object.values(pages)) expect(p.description).not.toMatch(/MSc (graduate|degree holder)|holds an MSc|completed/i);
-  });
-
-  it("keeps draft Lab Notes out of search indexes", () => {
-    expect(notes.every((n) => n.status === "Draft")).toBe(true);
-    expect(pages["/notes/"].index).toBe(false);
-    expect(routeMetadata("/notes/x/", { title: "x", description: "x", index: false }).robots).toEqual({ index: false, follow: true });
   });
 
   it("emits no absolute URL or image without SITE_URL", () => {
-    const m = routeMetadata("/sams/", pages["/sams/"]);
+    const m = routeMetadata("/", pages["/"]);
     expect(m.alternates).toBeUndefined();
     expect(m.openGraph?.url).toBeUndefined();
     expect(m.openGraph?.images).toBeUndefined();

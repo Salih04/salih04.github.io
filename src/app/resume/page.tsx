@@ -1,98 +1,126 @@
 import type { Metadata } from "next";
-import { PrintButton } from "@/components/editorial/PrintButton";
-import { LabLink } from "@/components/shell/LabLink";
-import { resume } from "@/content/about";
+import Link from "next/link";
+import { PrintButton } from "@/components/PrintButton";
+import { availability, certificates, education, experience, languages, projects, skills, volunteering } from "@/content/profile";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata("/resume/");
 
+const fmt = new Intl.NumberFormat("en-US");
+
+/** A plain, printable version of the home page. No animation. */
 export default function ResumePage() {
   return (
-    <div className="editorial resume">
-      <header className="resume__head">
-        <div>
-          <p className="eyebrow eyebrow--signal">Resume</p>
-          <h1>{site.fullName}</h1>
-          <p className="resume__roles">
-            {site.role} · {site.study.degree} {site.study.status}, {site.study.institution}
-          </p>
-          <p className="resume__line">{site.headline}</p>
-          <p className="resume__contact mono">
-            {site.contact.email ? (
-              <>
-                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
-                <span aria-hidden="true"> · </span>
-              </>
-            ) : null}
-            <a href={site.contact.github}>{site.contact.github.replace(/^https:\/\//, "")}</a>
-          </p>
-        </div>
+    <main className="resume">
+      <div className="resume__bar no-print">
+        <Link href="/" className="btn">
+          ← Home
+        </Link>
         <PrintButton />
+      </div>
+
+      <header className="resume__head">
+        <h1>{site.name}</h1>
+        <p className="resume__headline">{site.headline}</p>
+        <p className="resume__meta">
+          Basel, Switzerland · {availability.lines.join(" · ")}
+        </p>
+        <p className="resume__meta">
+          <a href={site.contact.linkedin}>linkedin.com/in/salih-camci</a> · <a href={site.contact.github}>github.com/Salih04</a>
+        </p>
       </header>
 
-      <section aria-labelledby="exp-title" className="resume__section">
-        <h2 id="exp-title" className="eyebrow">
-          Experience
-        </h2>
-        {resume.experience.map((e) => (
-          <div key={e.role} className="resume__item">
-            <h3>{e.role}</h3>
-            <p className="resume__org">
-              {e.organisation}
-              {e.period ? <span className="resume__period"> · {e.period}</span> : null}
-            </p>
-            {e.points.length ? (
-              <ul>
-                {e.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        ))}
-      </section>
-
-      <section aria-labelledby="edu-title" className="resume__section">
-        <h2 id="edu-title" className="eyebrow">
-          Education
-        </h2>
-        {resume.education.map((e) => (
-          <div key={e.degree} className="resume__item">
-            <h3>{e.degree}</h3>
-            <p className="resume__org">
-              {e.institution}
-              {e.period ? <span className="resume__period"> · {e.period}</span> : null}
-            </p>
-            {e.points.length ? (
-              <ul>
-                {e.points.map((p) => (
-                  <li key={p}>{p}</li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
-        ))}
-      </section>
-
-      <section aria-labelledby="skills-title" className="resume__section">
-        <h2 id="skills-title" className="eyebrow">
-          Skills
-        </h2>
-        <dl className="resume__skills">
-          {resume.skills.map((s) => (
-            <div key={s.group}>
-              <dt>{s.group}</dt>
-              <dd>{s.items.join(" · ")}</dd>
+      <section>
+        <h2>Experience</h2>
+        {experience.map((job) => (
+          <div key={job.role + job.period} className="r-entry">
+            <div className="r-entry__top">
+              <h3>
+                {job.role}, {job.org}
+              </h3>
+              <span>{job.period}</span>
             </div>
-          ))}
-        </dl>
+            <p className="r-entry__context">
+              {job.context} {job.tech.join(", ")}
+            </p>
+            <ul>
+              {job.points.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </section>
 
-      <p className="editorial__aside resume__noprint">
-        Project detail: <LabLink href="/sams/case-study/">SAMS</LabLink> · <LabLink href="/financeiq/case-study/">FinanceIQ</LabLink> ·{" "}
-        <LabLink href="/archive/">Engineering Archive</LabLink>
-      </p>
-    </div>
+      <section>
+        <h2>Projects</h2>
+        {projects.map((p) => (
+          <div key={p.id} className="r-entry">
+            <div className="r-entry__top">
+              <h3>
+                {p.title}: {p.summary}
+              </h3>
+              <span>{p.period}</span>
+            </div>
+            <p className="r-entry__context">
+              {p.kind}. {p.context} {p.tech.join(", ")}.{" "}
+              {p.link ? <a href={p.link.href}>github.com/Salih04/{p.link.label}</a> : p.note}
+            </p>
+            <ul>
+              {p.stats.length > 0 && (
+                <li>{p.stats.map((s) => `${fmt.format(s.value)}${s.suffix ?? ""} ${s.label}`).join(" · ")}</li>
+              )}
+              {p.points.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        {education.map((e) => (
+          <div key={e.degree} className="r-entry">
+            <div className="r-entry__top">
+              <h3>
+                {e.degree}, {e.school}
+              </h3>
+              <span>{e.period}</span>
+            </div>
+            <p className="r-entry__context">{e.detail}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="r-grid">
+        <div>
+          <h2>Skills</h2>
+          {skills.map((g) => (
+            <p key={g.group}>
+              <b>{g.group}:</b> {g.items.join(", ")}
+            </p>
+          ))}
+          <p>
+            <b>Spoken:</b> {languages.map((l) => `${l.name} (${l.level})`).join(", ")}
+          </p>
+        </div>
+        <div>
+          <h2>Certificates</h2>
+          {certificates.map((c) => (
+            <p key={c.name}>
+              <b>{c.name}</b>, {c.issuer}, {c.date}
+            </p>
+          ))}
+          <h2>Volunteering</h2>
+          {volunteering.map((v) => (
+            <p key={v.org}>
+              <b>{v.role}</b>, {v.org}, {v.period}
+            </p>
+          ))}
+        </div>
+      </section>
+    </main>
   );
 }

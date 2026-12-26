@@ -9,10 +9,10 @@ export const OG_IMAGE = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "S//LAB — Salih, Software Engineer. Two instrument traces on one time axis, on a dark graphite panel.",
+  alt: "Salih Camcı — MSc Data Science student, backend and data engineering.",
 };
 
-export const fullTitle = (p: PageInfo) => (p.absolute ? p.title : `${p.title} — ${site.mark}`);
+export const fullTitle = (p: PageInfo) => (p.absolute ? p.title : `${p.title} — ${site.name}`);
 
 /**
  * Metadata for one route. Next.js replaces nested objects such as
@@ -29,7 +29,7 @@ export function routeMetadata(path: string, page: PageInfo): Metadata {
     robots: page.index ? undefined : { index: false, follow: true },
     openGraph: {
       type: "website",
-      siteName: site.mark,
+      siteName: site.name,
       locale: "en",
       title,
       description: page.description,
