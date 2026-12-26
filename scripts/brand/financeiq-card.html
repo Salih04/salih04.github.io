@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Inter"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Inter"; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0100-024F; }
+  @font-face { font-family: "Serif"; src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1280px; height: 640px; }
+  body { font-family: "Inter", sans-serif; color: #17181c; background: #f7f5f0; position: relative; overflow: hidden; }
+  .o { position: absolute; border-radius: 50%; }
+  .a { width: 760px; height: 760px; right: -240px; top: -320px; background: radial-gradient(circle, #ffe0c7 0%, transparent 68%); }
+  .b { width: 600px; height: 600px; left: 280px; bottom: -380px; background: radial-gradient(circle, #c9d6ff 0%, transparent 68%); }
+  .wrap { position: relative; height: 100%; padding: 72px 80px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; }
+  .eyebrow { font-size: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #2b59c3; }
+  h1 { font-family: "Serif"; font-weight: 650; font-size: 118px; line-height: 1; letter-spacing: -.02em; margin-top: 22px; }
+  .sub { font-size: 29px; line-height: 1.3; margin-top: 20px; color: #3a3c44; max-width: 560px; }
+  ul { list-style: none; margin-top: 36px; display: grid; gap: 14px; }
+  li { font-size: 22px; display: flex; gap: 14px; align-items: baseline; color: #24262c; }
+  li b { font-weight: 650; }
+  li span.dot { width: 10px; height: 10px; border-radius: 50%; background: #2b59c3; flex: none; transform: translateY(-3px); }
+  .foot { position: absolute; left: 80px; bottom: 52px; font-size: 20px; color: #6a6d76; }
+  .foot b { color: #17181c; font-weight: 600; }
+
+  .viz { align-self: center; background: rgba(255,255,255,.8); border: 1px solid #e4e1d9; border-radius: 22px; padding: 30px 34px 28px; box-shadow: 0 20px 50px rgba(23,24,28,.08); }
+  .viz h2 { font-size: 17px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6a6d76; }
+  .bars { margin-top: 26px; display: grid; gap: 22px; }
+  .bar .lab { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; color: #3a3c44; }
+  .bar .lab span:last-child { font-family: "Serif"; font-size: 26px; color: #17181c; }
+  .track { margin-top: 8px; height: 20px; border-radius: 10px; background: #efece5; overflow: hidden; }
+  .fill { height: 100%; border-radius: 10px; }
+  .before .fill { width: 100%; background: repeating-linear-gradient(135deg, #e08a5c 0 10px, #eaa37e 10px 20px); }
+  .after .fill { width: 20.7%; background: #2b59c3; }
+  .note { font-size: 15px; color: #6a6d76; margin-top: 6px; }
+  .verdict { margin-top: 24px; padding-top: 18px; border-top: 1px solid #ece9e1; font-size: 18px; color: #3a3c44; line-height: 1.4; }
+  .verdict b { color: #b4471f; }
+</style>
+</head>
+<body>
+  <div class="o a"></div><div class="o b"></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Bachelor thesis · Grade A</div>
+      <h1>FinanceIQ</h1>
+      <p class="sub">Machine learning on Borsa Istanbul stocks, and the audit that changed the result.</p>
+      <ul>
+        <li><span class="dot"></span><span><b>6 models</b>, 81 companies, walk-forward tests</span></li>
+        <li><span class="dot"></span><span><b>31 of 40 features</b> used reports too early</span></li>
+        <li><span class="dot"></span><span><b>Re-run point-in-time</b>, result withdrawn</span></li>
+      </ul>
+    </div>
+    <div class="viz">
+      <h2>Information coefficient</h2>
+      <div class="bars">
+        <div class="bar before">
+          <div class="lab"><span>Before the audit</span><span>0.150</span></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="note">look-ahead bias in the features</div>
+        </div>
+        <div class="bar after">
+          <div class="lab"><span>Point-in-time re-run</span><span>0.031</span></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="note">p = 0.63</div>
+        </div>
+      </div>
+      <p class="verdict"><b>No reliable signal remained.</b> The first result was withdrawn and every feature now carries its publication date.</p>
+    </div>
+  </div>
+  <div class="foot"><b>github.com/Salih04/financeiq-research-code</b> · Bahçeşehir University · Python · scikit-learn</div>
+</body>
+</html>
