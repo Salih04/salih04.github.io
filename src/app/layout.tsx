@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   ...pageMetadata("/"),
   alternates: undefined,
   metadataBase: siteUrl ?? undefined,
-  title: { default: pages["/"].title, template: `%s — ${site.name}` },
+  title: { default: pages["/"].title, template: `%s · ${site.name}` },
   applicationName: site.name,
   authors: [{ name: site.name, url: site.contact.github }],
   creator: site.name,

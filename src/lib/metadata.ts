@@ -9,10 +9,10 @@ export const OG_IMAGE = {
   width: 1200,
   height: 630,
   type: "image/png",
-  alt: "Salih Camcı — MSc Data Science student, backend and data engineering.",
+  alt: "Salih Camcı, MSc Data Science student, backend and data engineering.",
 };
 
-export const fullTitle = (p: PageInfo) => (p.absolute ? p.title : `${p.title} — ${site.name}`);
+export const fullTitle = (p: PageInfo) => (p.absolute ? p.title : `${p.title} · ${site.name}`);
 
 /**
  * Metadata for one route. Next.js replaces nested objects such as

@@ -6,7 +6,7 @@ import { site } from "./site";
  */
 export interface PageInfo {
   title: string;
-  /** Rendered as is, without the " — Salih Camcı" suffix. */
+  /** Rendered as is, without the " · Salih Camcı" suffix. */
   absolute?: boolean;
   description: string;
   /** False keeps the route out of search indexes and the sitemap. */
@@ -15,7 +15,7 @@ export interface PageInfo {
 
 export const pages = {
   "/": {
-    title: `${site.name} — Backend and data engineering`,
+    title: `${site.name} · Backend and data engineering`,
     absolute: true,
     description: site.description,
     index: true,
