@@ -152,7 +152,7 @@ export const projects: Project[] = [
       "Made concurrent approve and reject decisions race-safe: the first decision wins, enforced in PostgreSQL.",
     ],
     stats: [
-      { value: 111, label: "of 124 merged pull requests are mine" },
+      { value: 111, label: "of the 124 pull requests merged by the two of us are mine" },
     ],
     tech: ["Python", "FastAPI", "PostgreSQL", "Redis", "Temporal", "LangGraph", "React", "Docker"],
     link: { label: "sams-reliability-core", href: "https://github.com/Salih04/sams-reliability-core" },
